@@ -1,0 +1,34 @@
+<div>
+  <form (ngSubmit)="onSubmit()" class="flex flex-col gap-4">
+    <label class="font-semibold">Edit Joke</label>
+    <input
+      class="border p-2 rounded"
+      placeholder="Joke Setup"
+      [(ngModel)]="editingJoke.setup"
+      name="title"
+      required
+    />
+    <textarea
+      class="border p-2 rounded"
+      placeholder="Joke Punchline"
+      [(ngModel)]="editingJoke.punchline"
+      name="content"
+      rows="5"
+      required
+    ></textarea>
+    <button class="bg-green-600 text-white py-2 rounded hover:bg-green-700" type="submit">
+      Save Changes
+    </button>
+    <button
+      class="bg-gray-600 text-white py-2 rounded hover:bg-gray-700"
+      type="button"
+      (click)="onReset()"
+    >
+      Reset
+    </button>
+  </form>
+
+  <button class="bg-red-600 text-white py-2 rounded hover:bg-red-700 mt-4" (click)="onDelete()">
+    Delete Joke
+  </button>
+</div>

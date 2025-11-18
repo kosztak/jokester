@@ -1,0 +1,44 @@
+<div class="flex flex-col items-center justify-center min-h-screen">
+  <div class="bg-white p-8 rounded-lg shadow-md w-80">
+    <h2 class="text-2xl font-bold mb-4 text-center">
+      {{ isRegisterMode ? 'Register' : 'Login' }}
+    </h2>
+
+    <form (ngSubmit)="onSubmit()" class="flex flex-col gap-4">
+      <input
+        class="border p-2 rounded"
+        placeholder="Username"
+        [(ngModel)]="username"
+        name="username"
+        required
+      />
+      <input
+        type="password"
+        class="border p-2 rounded"
+        placeholder="Password"
+        [(ngModel)]="password"
+        name="password"
+        minlength="6"
+        required
+      />
+
+      <input
+        *ngIf="isRegisterMode"
+        type="password"
+        class="border p-2 rounded"
+        placeholder="Confirm Password"
+        [(ngModel)]="confirmPassword"
+        name="confirmPassword"
+        required
+      />
+
+      <button type="submit">
+        {{ isRegisterMode ? 'Register' : 'Login' }}
+      </button>
+    </form>
+
+    <button (click)="toggleMode()">
+      {{ isRegisterMode ? 'Already have an account?' : 'Create account' }}
+    </button>
+  </div>
+</div>

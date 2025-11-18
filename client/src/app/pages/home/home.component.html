@@ -1,0 +1,9 @@
+<div class="max-w-2xl mx-auto mt-10">
+  <h1 class="text-3xl font-bold mb-6 text-center">All Jokes</h1>
+
+  <div *ngFor="let joke of jokes" class="p-4 mb-3 bg-white rounded-lg shadow">
+    <p class="text-gray-700"><strong>Author:</strong> {{ joke.ownerUsename }}</p>
+    <p><strong>Setup:</strong> {{ joke.setup }}</p>
+    <p><strong>Punchline:</strong> {{ joke.punchline }}</p>
+  </div>
+</div>
